@@ -338,7 +338,11 @@ class ErrorReporterForNative {
             resType: resType,
             charset: charset,
             retryIf: ErrorReporterConfig().retryCondition,
-            maxRetries: ErrorReporterConfig().maxRetries,
+            // retryIfがnullだとRetryConfigのdefaultConditionが使われるため、
+            // ErrorReporterConfigの仕様通りリトライしないよう、回数を0にする。
+            maxRetries: ErrorReporterConfig().retryCondition == null
+                ? 0
+                : ErrorReporterConfig().maxRetries,
             baseDelay: ErrorReporterConfig().baseDelay,
             maxJitter: ErrorReporterConfig().maxJitter);
         if (response.resultStatus != EnumServerResponseStatus.success) {

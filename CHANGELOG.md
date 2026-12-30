@@ -1,3 +1,10 @@
+## 3.0.1 (2026-12-30)
+
+* Fixed an issue where error reports could be retried even though `ErrorReporterConfig().retryCondition` was `null`.
+  This happened when `ErrorReporterConfig().maxRetries` was 1 or more and `RetryConfig().defaultCondition` of `simple_https_service` was set.
+* Added an AI agent skill in `skills/`: `simple-error-reporter-error-reporting`.
+  Run `dart run skills@ get` in your project to install.
+
 ## 3.0.0 (2026-10-23)
 
 * Bumped `simple_https_service` constraint to `^3.0.0`. No API changes in this package.
