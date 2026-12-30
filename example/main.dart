@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:simple_error_reporter/simple_error_reporter.dart';
 
 // TODO: Please make sure to rewrite this URL.

@@ -15,7 +15,7 @@ Call `init` once, after `WidgetsFlutterBinding.ensureInitialized()` and before
 `runApp`.
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:simple_error_reporter/simple_error_reporter.dart';
 
 void main() {
@@ -32,7 +32,7 @@ void main() {
       // Optional: save reportData to send it later.
     },
   );
-  runApp(const MaterialApp(home: Placeholder()));
+  runApp(const Placeholder());
 }
 ```
 
